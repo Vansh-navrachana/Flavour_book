@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FlavourBook</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #fff8f0;
+        }
+
+        nav {
+            background: #e85d04;
+            padding: 18px;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            padding: 10px;
+            width: 95%;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #e85d04;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <strong>🍲 FlavourBook</strong>
+
+    <a href="{{ url_for('index') }}">Home</a>
+
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('create_recipe') }}">Add Recipe</a>
+
+        <span>Hello, {{ current_user.username }}</span>
+
+        <form action="{{ url_for('logout') }}" method="POST" style="display:inline;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+</nav>
+
+<div class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</div>
+
+</body>
+</html>
