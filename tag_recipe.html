@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Recipes tagged: #{{ tag.name }}</h2>
+
+{% for recipe in recipes %}
+
+<div class="card">
+
+    <h3>{{ recipe.title }}</h3>
+
+    <p>Cook Time: {{ recipe.cook_time }} minutes</p>
+
+    <p>By: {{ recipe.author.username }}</p>
+
+    <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}">
+        View Recipe
+    </a>
+
+</div>
+
+{% else %}
+    <p>No recipes found for this tag.</p>
+{% endfor %}
+
+{% endblock %}
