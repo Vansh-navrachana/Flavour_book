@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ heading }}</h2>
+
+<form method="POST">
+
+    {{ form.hidden_tag() }}
+
+    {{ form.title.label }}
+    {{ form.title() }}
+    {% for error in form.title.errors %}
+        <p class="error">{{ error }}</p>
+    {% endfor %}
+
+    {{ form.ingredients.label }}
+    {{ form.ingredients(rows=5) }}
+    {% for error in form.ingredients.errors %}
+        <p class="error">{{ error }}</p>
+    {% endfor %}
+
+    {{ form.cook_time.label }}
+    {{ form.cook_time() }}
+    {% for error in form.cook_time.errors %}
+        <p class="error">{{ error }}</p>
+    {% endfor %}
+
+    {{ form.tags.label }}
+    {{ form.tags(placeholder="Italian, Dessert, Vegetarian") }}
+
+    {{ form.submit() }}
+
+</form>
+
+{% endblock %}
